@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAKHANGYI INNKUAN MALAYSIA</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">SI</div><div><b>SAKHANGYI</b><small>INNKUAN MALAYSIA</small></div></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav" data-page="posts">▤ Post Text</button>
+    <button class="nav" data-page="photos">▧ Photo Gallery</button>
+    <button class="nav" data-page="member-form">＋ Member Form</button>
+    <button class="nav" data-page="members">♙ Member Data</button>
+  </nav>
+  <div class="side-note">MEMBER MANAGEMENT SYSTEM<br><span>Version 1.0</span></div>
+</aside>
+<main>
+<header><div><span class="eyebrow">ADMINISTRATION</span><h1 id="page-title">Dashboard</h1></div><div class="today" id="today"></div></header>
+<section id="dashboard" class="page show">
+  <div class="welcome"><div><span class="eyebrow light">WELCOME BACK</span><h2>Member Management</h2><p>Manage members, announcements and photos in one place.</p></div><div class="welcome-mark">SI</div></div>
+  <div class="stats">
+    <article class="stat"><span>Total Members</span><strong id="total-members">0</strong><small>Registered records</small></article>
+    <article class="stat"><span>INNKUAN</span><strong id="innkuan-count">0</strong><small>Member category</small></article>
+    <article class="stat"><span>SINGLE</span><strong id="single-count">0</strong><small>Member category</small></article>
+    <article class="stat"><span>Posts</span><strong id="post-count">0</strong><small>Announcements</small></article>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Recent Members</h3><p>Latest registered members</p></div><button class="outline" data-go="members">View all</button></div><div id="recent-members" class="empty">No members registered yet.</div></div>
+</section>
+<section id="posts" class="page">
+ <div class="panel"><h3>Create Announcement</h3><p class="muted">Write information to share with members.</p>
+ <form id="post-form"><input type="hidden" id="post-id"><label>Post title<input id="post-title" required maxlength="120" placeholder="Announcement title"></label><label>Post text<textarea id="post-body" rows="5" required placeholder="Write your announcement..."></textarea></label><div class="actions"><button class="primary">Publish Post</button><button type="button" class="outline" id="post-clear">Clear</button></div></form></div>
+ <div class="panel"><h3>Published Posts</h3><div id="post-list" class="cards empty">No posts yet.</div></div>
+</section>
+<section id="photos" class="page">
+ <div class="panel"><h3>Upload Photos</h3><p class="muted">Choose photos from your device. Images are stored in this browser.</p><label class="upload">＋ Select photos<input id="photo-files" type="file" accept="image/*" multiple></label></div>
+ <div id="photo-grid" class="photo-grid"></div>
+</section>
+<section id="member-form" class="page">
+ <div class="panel"><div class="panel-head"><div><h3 id="form-heading">Member Registration</h3><p>Enter member information below.</p></div><span class="tag">MEMBER FORM</span></div>
+ <form id="member-form-el">
+ <input type="hidden" id="edit-id">
+ <div class="form-grid">
+ <label>SIM NO<input id="sim" placeholder="Enter SIM number"></label>
+ <label>MIN<input id="min" placeholder="Member name" required></label>
+ <label>PA MIN<input id="pamin" placeholder="PA MIN"></label>
+ <label>NU MIN<input id="numin" placeholder="NU MIN"></label>
+ <label>PAWL PI<input id="pawlpi" placeholder="PAWL PI"></label>
+ <label>CARD TAWI NUMBER<input id="card tawi" placeholder="CARD TAWI NUMBER "></label>
+ <label>BEH MIN<input id="behmin" placeholder="BEH MIN"></label>
+ <label>PHONE NUMBER<input id="phone" type="tel" placeholder="Phone number"></label>
+ <label>MEMBER TYPE<select id="type"><option>INNKUAN</option><option>SINGLE</option></select></label>
+ <label>RM<select id="amount"><option value="150">RM 150</option><option value="300">RM 300</option></select></label>
+ <label>GENVEI KIPAWLNA<select id="KIPAWLNA"><option>ZSM</option><option>CDK</option><option>MEO Care</option></select></label>
+ <label>GENVAI NUMBER<input id="GENVEI" placeholder="GENVAI NUMBER"></label>
+ <label>SUMSANG PA / NU<input id="sumsang" placeholder="Sumsang Pa / Nu"></label>
+ <label class="full">MEMBER PHOTO<input id="member-photo" type="file" accept="image/*"><span class="hint">Optional. JPG, PNG or other image format.</span><img id="photo-preview" class="preview hidden" alt="Member preview"></label>
+ </div><div class="actions"><button class="primary" type="submit">Save Member</button><button class="outline" type="button" id="reset-member">Clear Form</button></div>
+ </form></div>
+</section>
+<section id="members" class="page">
+ <div class="panel"><div class="panel-head"><div><h3>Member Database</h3><p>Search and manage registered members.</p></div><button class="primary" id="export-btn">↓ Export CSV</button></div>
+ <div class="toolbar"><input id="search" placeholder="Search SIM NO, name, phone, member type..."><select id="filter-type"><option value="">All member types</option><option>INNKUAN</option><option>SINGLE</option></select></div>
+ <div class="table-wrap"><table><thead><tr><th>Photo</th><th>SIM NO</th><th>MIN</th><th>Phone</th><th>Type</th><th>RM</th><th>Actions</th></tr></thead><tbody id="member-rows"></tbody></table></div><div id="member-empty" class="empty">No matching members found.</div>
+ </div>
+</section>
+<footer>© <span id="year"></span> SAKHANGYI INNKUAN MALAYSIA · Member Management System</footer>
+</main>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
