@@ -1,3 +1,30 @@
+function exportToExcel(){
+
+    //Get member data
+    const members = JSON.parse(localStorage.getItem("members") || "[]");
+    
+    if (members.length === 0) {
+        alert("No member dsta available!");
+        return;
+    }
+
+    //Create a new workbook
+    const worksheet = XLSX.utiils.book_append-sheet(
+        workbook,
+        worksheet,
+        "Member List"
+    );
+
+    //Download  Excel File
+    XLSX.writeFile(
+        workbook,
+        "SAKHANGYI_IINNKUAN_MALAYSIA_Member_List.xlsx"
+    );
+
+}
+
+
+
 const $=id=>document.getElementById(id);
 const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
 const write=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
